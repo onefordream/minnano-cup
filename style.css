@@ -1,0 +1,224 @@
+:root {
+  --green-deep: #0d3b21;
+  --green: #14532d;
+  --green-dark: #082716;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --ink: #1c2420;
+  --paper: #f7f5ef;
+  --line: #d8d2c4;
+  --danger: #a31621;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+.serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(180deg, rgba(8,39,22,0.18) 0%, rgba(8,39,22,0) 35%, rgba(8,39,22,0.55) 100%),
+    url("assets/hero-fairway.jpg") center / cover no-repeat,
+    linear-gradient(160deg, #14532d 0%, #0d3b21 55%, #082716 100%);
+  background-color: var(--green-deep);
+}
+.hero-inner { width: 100%; max-width: 1080px; margin: 0 auto; padding: 48px 20px 40px; }
+.telop {
+  display: inline-block;
+  background: rgba(13, 59, 33, 0.6);
+  border-left: 8px solid var(--gold);
+  padding: 10px 22px 12px 18px;
+  margin-bottom: 22px;
+}
+.telop h1 {
+  color: #fff;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-weight: 800;
+  font-size: clamp(30px, 9.6vw, 64px);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.hero h2 {
+  color: #fff;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: clamp(22px, 5.6vw, 36px);
+  line-height: 1.45;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+}
+.hero p {
+  color: #f3efe4;
+  font-size: clamp(14px, 3.9vw, 17px);
+  max-width: 640px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+/* ---------- ヒーロー下の帯 ---------- */
+.info-band { background: var(--green-deep); color: #fff; }
+.info-band-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+}
+.info-cell { padding: 20px 14px 16px; text-align: center; border-left: 1px solid rgba(255,255,255,0.18); }
+.info-cell:first-child { border-left: none; }
+.info-cell .label { font-size: 12px; letter-spacing: 0.22em; color: var(--gold-light); margin-bottom: 4px; }
+.info-cell .value { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: clamp(16px, 4.4vw, 24px); }
+.info-note { max-width: 1080px; margin: 0 auto; padding: 0 20px 18px; font-size: 12px; color: rgba(255,255,255,0.75); text-align: center; }
+
+/* ---------- セクション共通 ---------- */
+.section { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+.section-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-weight: 700; font-size: clamp(22px, 5.4vw, 30px);
+  color: var(--green-deep);
+  border-left: 6px solid var(--gold);
+  padding-left: 14px; margin-bottom: 24px; line-height: 1.4;
+}
+.section.alt { max-width: none; background: #fff; }
+.section.alt .section-inner { max-width: 1080px; margin: 0 auto; }
+
+/* プロとラウンド */
+.pro-flex { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.pro-flex img { width: min(440px, 100%); aspect-ratio: 4 / 3; object-fit: cover; }
+.pro-flex .pro-text { flex: 1 1 300px; }
+.pro-flex .pro-text p { margin-bottom: 12px; font-size: 15px; }
+
+/* 開催コース */
+.courses { display: flex; gap: 14px; }
+.course-card {
+  flex: 1 1 0; background: #fff; border: 1px solid var(--line);
+  padding: 16px 10px 14px; text-align: center;
+}
+.course-card img { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 10px; }
+.course-card .course-name { font-weight: 700; font-size: clamp(12px, 3.4vw, 16px); color: var(--green-deep); line-height: 1.5; }
+
+/* 日程 */
+.event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.event-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green-deep); padding: 16px 18px; }
+.event-card.closed { opacity: 0.62; border-top-color: #999; }
+.event-date { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: 19px; color: var(--green-deep); }
+.event-course { font-weight: 700; margin: 2px 0 8px; }
+.event-meta { font-size: 13px; color: #555; }
+.event-meta span { margin-right: 14px; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 2px 10px; margin-left: 8px; vertical-align: middle;
+  background: var(--gold); color: #fff;
+}
+.badge.closed-badge { background: #777; }
+.event-note { font-size: 13px; color: #555; margin-top: 6px; white-space: pre-wrap; }
+
+/* フォーム */
+.cancel-box {
+  border: 3px solid var(--danger); color: var(--danger); background: #fdf3f3;
+  font-weight: 700; padding: 14px 18px; margin-bottom: 26px; font-size: 15px;
+}
+form .field { margin-bottom: 18px; }
+form label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+form label .req { color: var(--danger); font-size: 12px; margin-left: 6px; }
+form input[type="text"], form input[type="tel"], form input[type="email"],
+form input[type="number"], form input[type="date"], form input[type="password"],
+form select, form textarea {
+  width: 100%; padding: 12px; font-size: 16px;
+  border: 1px solid #b9b2a2; background: #fff; border-radius: 0;
+  font-family: inherit;
+}
+form textarea { min-height: 110px; resize: vertical; }
+.checkbox-field label { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
+.checkbox-field input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.submit-btn {
+  display: block; width: 100%; max-width: 420px; margin: 8px auto 0;
+  background: var(--green-deep); color: #fff; border: none; border-radius: 0;
+  font-size: 17px; font-weight: 700; padding: 15px; cursor: pointer; letter-spacing: 0.08em;
+}
+.submit-btn:hover { background: var(--green); }
+.submit-btn:disabled { background: #999; cursor: not-allowed; }
+.form-msg { margin-top: 16px; font-size: 14px; text-align: center; }
+.form-msg.error { color: var(--danger); font-weight: 700; }
+.done-box {
+  border: 2px solid var(--green-deep); background: #f0f6f1; padding: 26px 22px; text-align: center;
+}
+.done-box .done-title { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: 20px; color: var(--green-deep); margin-bottom: 10px; }
+
+/* 固定ボタン（例外として角丸ピル形） */
+.sticky-apply {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
+  background: #fff; color: var(--green-deep);
+  border: 2px solid var(--green-deep); border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  font-weight: 800; font-size: 17px; letter-spacing: 0.06em;
+  padding: 13px 38px; text-decoration: none; white-space: nowrap;
+}
+.sticky-apply:active { background: #eef3ee; }
+
+/* フッター */
+footer { background: var(--green-dark); color: rgba(255,255,255,0.8); margin-top: 0; }
+.footer-inner {
+  max-width: 1080px; margin: 0 auto; padding: 30px 20px 26px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+}
+.footer-inner .foot-title { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff; font-weight: 700; margin-bottom: 6px; }
+.footer-inner p { font-size: 12px; }
+.admin-key {
+  background: none; border: none; cursor: pointer; flex: none;
+  color: rgba(255,255,255,0.28); padding: 8px; line-height: 1;
+}
+.admin-key:hover { color: rgba(255,255,255,0.6); }
+.admin-key svg { width: 18px; height: 18px; display: block; }
+
+/* モーダル */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; width: 100%; max-width: 380px; padding: 28px 24px; }
+.modal h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: var(--green-deep); margin-bottom: 18px; font-size: 19px; }
+.modal .row-btns { display: flex; gap: 10px; margin-top: 18px; }
+.modal .row-btns button { flex: 1; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; border-radius: 0; }
+.btn-primary { background: var(--green-deep); color: #fff; border: none; }
+.btn-ghost { background: #fff; color: var(--ink); border: 1px solid #b9b2a2; }
+
+/* 管理画面 */
+.admin-panel { display: none; background: #fff; border-top: 6px solid var(--gold); }
+.admin-panel.open { display: block; }
+.admin-inner { max-width: 1080px; margin: 0 auto; padding: 36px 20px 48px; }
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-head h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: var(--green-deep); font-size: 24px; }
+.logout-btn { background: #fff; border: 1px solid #b9b2a2; padding: 9px 18px; font-weight: 700; cursor: pointer; border-radius: 0; }
+.admin-panel h3 { margin: 30px 0 12px; font-size: 17px; color: var(--green-deep); border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th, .admin-table td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+.admin-table th { background: #f0ede3; }
+.admin-table .handled-row { opacity: 0.55; }
+.mini-btn { padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 0; border: 1px solid #b9b2a2; background: #fff; margin: 0 4px 4px 0; }
+.mini-btn.danger { color: var(--danger); border-color: var(--danger); }
+.admin-form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.admin-note { font-size: 13px; color: #555; }
+.table-wrap { overflow-x: auto; }
+
+body { padding-bottom: 84px; }
+
+@media (max-width: 560px) {
+  .telop { border-left-width: 6px; padding: 8px 16px 9px 13px; }
+  .info-cell { padding: 16px 6px 13px; }
+  .courses { gap: 8px; }
+  .course-card { padding: 12px 4px 10px; }
+  .course-card img { width: 60px; height: 60px; }
+  .section { padding: 44px 16px; }
+}

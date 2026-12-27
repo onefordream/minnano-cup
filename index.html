@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>みんなの月例杯｜プロと一緒に回れる月例杯</title>
+<meta name="description" content="毎月開催のオープン月例杯。プロゴルファー影山拓真が毎回参加し、参加者のみなさんと一緒にラウンドします。1名から参加OK。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ヒーロー -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="telop"><h1>みんなの月例杯</h1></div>
+    <h2>プロと一緒に、<br>回れる月例杯。</h2>
+    <p>毎月開催のオープン月例杯。プロゴルファー影山拓真が毎回参加し、参加者のみなさんと一緒にラウンドします。</p>
+  </div>
+</header>
+
+<!-- ヒーロー下の帯 -->
+<div class="info-band">
+  <div class="info-band-inner">
+    <div class="info-cell"><div class="label">開催</div><div class="value">毎月開催</div></div>
+    <div class="info-cell"><div class="label">参加</div><div class="value">1名からOK</div></div>
+    <div class="info-cell"><div class="label">料金</div><div class="value">プレー費込み1万円以内</div></div>
+  </div>
+  <p class="info-note">料金は参加費・プレー費・昼食費込みの総額です（会場により異なります）</p>
+</div>
+
+<!-- プロと一緒にラウンド -->
+<section class="section">
+  <h2 class="section-title">毎回、プロが一緒にラウンドします</h2>
+  <div class="pro-flex">
+    <img src="assets/pro-round.jpg" alt="プロゴルファー影山拓真が参加者と一緒にラウンドする様子">
+    <div class="pro-text">
+      <p>みんなの月例杯では、プロゴルファー影山拓真が毎回参加し、参加者のみなさんと一緒にラウンドします。</p>
+      <p>プロのプレーを間近で見ながら回れるのはもちろん、ラウンド中の何気ない会話やワンポイントのヒントも、この月例杯ならではの楽しみです。</p>
+      <p>お一人での参加も大歓迎です。ゴルフ仲間づくりの場としてもご利用ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 開催コース -->
+<section class="section alt">
+  <div class="section-inner">
+    <h2 class="section-title">開催コース</h2>
+    <div class="courses">
+      <div class="course-card">
+        <img src="assets/logo-meihan.jpg" alt="名阪ロイヤルゴルフクラブ ロゴ">
+        <div class="course-name">名阪ロイヤルゴルフクラブ</div>
+      </div>
+      <div class="course-card">
+        <img src="assets/logo-keihan.jpg" alt="京阪カントリー倶楽部 ロゴ">
+        <div class="course-name">京阪カントリー倶楽部</div>
+      </div>
+      <div class="course-card">
+        <img src="assets/logo-shigaraki.png" alt="デイリー信楽カントリー倶楽部 ロゴ">
+        <div class="course-name">デイリー信楽カントリー倶楽部</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 競技・賞品 -->
+<section class="section">
+  <h2 class="section-title">競技・賞品</h2>
+  <p>コンペ方式で順位を競い、ダブルペリアにて上位に入賞された方に賞品が当たります。</p>
+  <p style="margin-top:10px; font-size:14px; color:#555;">※賞品の内容や数は、その回の参加人数により変わります。</p>
+</section>
+
+<!-- 開催日程 -->
+<section class="section alt">
+  <div class="section-inner">
+    <h2 class="section-title">開催日程</h2>
+    <div class="event-list" id="eventList">
+      <p class="admin-note">日程を読み込んでいます…</p>
+    </div>
+  </div>
+</section>
+
+<!-- 参加申込み -->
+<section class="section" id="apply">
+  <h2 class="section-title">参加申込み</h2>
+  <div class="cancel-box">キャンセル規定：開催3日前から3,000円のキャンセル料がかかります</div>
+
+  <div id="applyArea">
+    <form id="applyForm" novalidate>
+      <div class="field">
+        <label for="applyEvent">参加希望日<span class="req">必須</span></label>
+        <select id="applyEvent" required></select>
+      </div>
+      <div class="field">
+        <label for="applyName">氏名<span class="req">必須</span></label>
+        <input type="text" id="applyName" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="applyFurigana">ふりがな</label>
+        <input type="text" id="applyFurigana">
+      </div>
+      <div class="field">
+        <label for="applyPhone">電話番号<span class="req">必須</span></label>
+        <input type="tel" id="applyPhone" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="applyEmail">メールアドレス</label>
+        <input type="email" id="applyEmail" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="applyHeadcount">参加人数</label>
+        <input type="number" id="applyHeadcount" min="1" max="20" value="1">
+      </div>
+      <div class="field">
+        <label for="applyScore">平均スコア</label>
+        <input type="text" id="applyScore" placeholder="例：95">
+      </div>
+      <div class="field">
+        <label for="applyNote">連絡事項</label>
+        <textarea id="applyNote"></textarea>
+      </div>
+      <div class="field checkbox-field">
+        <label><input type="checkbox" id="applyPrivacy" required> プライバシーポリシーに同意します（お預かりした個人情報は、本イベントの運営・ご連絡の目的にのみ使用します）</label>
+      </div>
+      <button type="submit" class="submit-btn" id="applySubmit">申し込む</button>
+      <p class="form-msg" id="applyMsg"></p>
+    </form>
+  </div>
+  <div id="applyDone" style="display:none;">
+    <div class="done-box">
+      <p class="done-title">お申込みありがとうございました</p>
+      <p>お申込みを受け付けました。<br>組み合わせは開催約1週間前にメールにてご連絡します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section class="section alt">
+  <div class="section-inner">
+    <h2 class="section-title">お問い合わせ</h2>
+    <div id="inquiryArea">
+      <form id="inquiryForm" novalidate>
+        <div class="field">
+          <label for="inqName">名前<span class="req">必須</span></label>
+          <input type="text" id="inqName" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="inqPhone">電話番号</label>
+          <input type="tel" id="inqPhone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="inqEmail">メールアドレス</label>
+          <input type="email" id="inqEmail" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="inqMessage">お問い合わせ内容<span class="req">必須</span></label>
+          <textarea id="inqMessage" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="inquirySubmit">送信する</button>
+        <p class="form-msg" id="inquiryMsg"></p>
+      </form>
+    </div>
+    <div id="inquiryDone" style="display:none;">
+      <div class="done-box">
+        <p class="done-title">送信しました</p>
+        <p>お問い合わせありがとうございました。内容を確認のうえ、ご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 管理画面 -->
+<section class="admin-panel" id="adminPanel">
+  <div class="admin-inner">
+    <div class="admin-head">
+      <h2>管理画面</h2>
+      <button type="button" class="logout-btn" id="logoutBtn">ログアウト</button>
+    </div>
+    <p class="admin-note" id="adminMsg"></p>
+
+    <h3>開催日程の追加・編集</h3>
+    <form id="eventForm">
+      <input type="hidden" id="evId">
+      <div class="admin-form-grid">
+        <div class="field"><label for="evDate">日付</label><input type="date" id="evDate" required></div>
+        <div class="field"><label for="evCourse">コース名</label><input type="text" id="evCourse" required></div>
+        <div class="field"><label for="evFee">参加費（円・空欄=未定）</label><input type="number" id="evFee" min="0"></div>
+        <div class="field"><label for="evCapacity">定員（空欄=未定）</label><input type="number" id="evCapacity" min="0"></div>
+        <div class="field"><label for="evStatus">募集状態</label>
+          <select id="evStatus"><option value="open">募集中</option><option value="closed">締切</option></select>
+        </div>
+        <div class="field"><label for="evNote">備考</label><input type="text" id="evNote"></div>
+      </div>
+      <button type="submit" class="submit-btn" style="margin:0;">保存する</button>
+      <button type="button" class="logout-btn" id="evResetBtn">入力をクリア</button>
+    </form>
+    <div class="table-wrap" style="margin-top:16px;">
+      <table class="admin-table" id="adminEventTable">
+        <thead><tr><th>日付</th><th>コース</th><th>参加費</th><th>定員</th><th>状態</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>参加申込み一覧</h3>
+    <div class="table-wrap">
+      <table class="admin-table" id="adminAppTable">
+        <thead><tr><th>希望日</th><th>氏名</th><th>電話</th><th>メール</th><th>人数</th><th>スコア</th><th>連絡事項</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>お問い合わせ一覧</h3>
+    <div class="table-wrap">
+      <table class="admin-table" id="adminInqTable">
+        <thead><tr><th>名前</th><th>電話</th><th>メール</th><th>内容</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="foot-title">みんなの月例杯</p>
+      <p>主催：GOLF STUDIO SHADOW（合同会社ONE FOR DREAM）</p>
+      <p>© みんなの月例杯</p>
+    </div>
+    <button type="button" class="admin-key" id="adminKeyBtn" aria-label="管理者ログイン" title="管理者ログイン">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3"/><path d="M16.5 6.5 19.5 9.5"/><path d="M14 9l2.5 2.5"/></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- 固定ボタン -->
+<a href="#apply" class="sticky-apply" id="stickyApply">参加する →</a>
+
+<!-- 管理者ログインモーダル -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <h3>管理者ログイン</h3>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginPassword">パスワード</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </div>
+      <p class="form-msg error" id="loginMsg"></p>
+      <div class="row-btns">
+        <button type="button" class="btn-ghost" id="loginCancel">閉じる</button>
+        <button type="submit" class="btn-primary">ログイン</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
