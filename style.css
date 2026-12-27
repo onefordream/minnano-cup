@@ -110,6 +110,8 @@ img { max-width: 100%; display: block; }
 .event-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .event-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green-deep); padding: 16px 18px; }
 .event-card.closed { opacity: 0.62; border-top-color: #999; }
+.event-apply-btn { margin-top: 12px; width: 100%; background: var(--green-deep); color: #fff; border: none; border-radius: 0; padding: 12px; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; }
+.event-apply-btn:hover { opacity: 0.88; }
 .event-date { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: 19px; color: var(--green-deep); }
 .event-course { font-weight: 700; margin: 2px 0 8px; }
 .event-meta { font-size: 13px; color: #555; }

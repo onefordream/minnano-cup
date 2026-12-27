@@ -106,9 +106,17 @@
         + '<div class="event-meta"><span>参加費：' + esc(yen(ev.fee_yen)) + '</span><span>定員：'
         + (ev.capacity == null || ev.capacity === "" ? "未定" : esc(ev.capacity) + "名") + '</span></div>'
         + (ev.note ? '<div class="event-note">' + esc(ev.note) + '</div>' : "")
+        + (closed ? "" : '<button type="button" class="event-apply-btn" data-idx="' + i + '">この日に参加する</button>')
         + '</div>';
     });
     list.innerHTML = html || '<p class="admin-note">現在、募集中の日程はありません。</p>';
+
+    list.querySelectorAll(".event-apply-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        el("applyEvent").value = b.getAttribute("data-idx");
+        document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+      });
+    });
 
     var sel = el("applyEvent");
     var opts = "";
