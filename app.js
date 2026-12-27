@@ -124,7 +124,7 @@
         + '<div class="event-course">' + esc(ev.course_name) + '</div>'
         + '<div class="event-meta"><span>参加費：' + esc(yen(ev.fee_yen)) + '</span><span>定員：'
         + (ev.capacity == null || ev.capacity === "" ? "未定" : esc(ev.capacity) + "名") + '</span>'
-        + (remain === null ? "" : '<span class="event-remain' + (remain <= 5 ? " low" : "") + '">残り：' + (full ? "満員" : "あと" + remain + "名") + '</span>')
+        + (remain === null ? "" : '<span class="event-remain' + (remain <= 5 ? " low" : "") + '">' + (full ? "残り：満員" : (remain <= 5 ? "残りわずか（あと" + remain + "名）" : "残り：あと" + remain + "名")) + '</span>')
         + '</div>'
         + (ev.note ? '<div class="event-note">' + esc(ev.note) + '</div>' : "")
         + (closed ? "" : (full ? '<button type="button" class="event-apply-btn full" disabled>満員です</button>' : '<button type="button" class="event-apply-btn" data-idx="' + i + '">この日に参加する</button>'))
