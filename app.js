@@ -27,6 +27,7 @@
 
   var state = {
     events: [],
+    counts: {},
     usingFallback: false,
     token: sessionStorage.getItem("minnano_admin_token") || ""
   };
@@ -85,6 +86,8 @@
     return rest("events?select=*&order=date.asc").then(function (rows) {
       state.events = (rows && rows.length) ? rows : FALLBACK_EVENTS;
       state.usingFallback = !rows || !rows.length;
+      return loadCounts();
+    }).then(function () {
       renderEvents();
     }).catch(function () {
       state.events = FALLBACK_EVENTS;
@@ -93,20 +96,38 @@
     });
   }
 
+  // 申込人数の合計だけを返す集計関数（個人情報は返らない）
+  function loadCounts() {
+    if (!CONFIGURED) return Promise.resolve();
+    return rest("rpc/event_application_counts", { method: "POST", body: {} }).then(function (rows) {
+      state.counts = {};
+      (rows || []).forEach(function (r) { state.counts[r.event_id] = Number(r.total_people) || 0; });
+    }).catch(function () { state.counts = {}; });
+  }
+
+  function remainingOf(ev) {
+    if (ev.capacity == null || ev.capacity === "" || ev.id == null) return null;
+    return Number(ev.capacity) - (state.counts[ev.id] || 0);
+  }
+
   function renderEvents() {
     var list = el("eventList");
     var html = "";
     state.events.forEach(function (ev, i) {
       var closed = ev.status === "closed";
+      var remain = remainingOf(ev);
+      var full = !closed && remain !== null && remain <= 0;
       html += '<div class="event-card' + (closed ? " closed" : "") + '">'
         + '<div class="event-date">' + esc(formatDate(ev.date))
-        + (closed ? '<span class="badge closed-badge">締切</span>' : '<span class="badge">募集中</span>')
+        + (closed ? '<span class="badge closed-badge">締切</span>' : (full ? '<span class="badge full-badge">満員</span>' : '<span class="badge">募集中</span>'))
         + '</div>'
         + '<div class="event-course">' + esc(ev.course_name) + '</div>'
         + '<div class="event-meta"><span>参加費：' + esc(yen(ev.fee_yen)) + '</span><span>定員：'
-        + (ev.capacity == null || ev.capacity === "" ? "未定" : esc(ev.capacity) + "名") + '</span></div>'
+        + (ev.capacity == null || ev.capacity === "" ? "未定" : esc(ev.capacity) + "名") + '</span>'
+        + (remain === null ? "" : '<span class="event-remain' + (remain <= 5 ? " low" : "") + '">残り：' + (full ? "満員" : "あと" + remain + "名") + '</span>')
+        + '</div>'
         + (ev.note ? '<div class="event-note">' + esc(ev.note) + '</div>' : "")
-        + (closed ? "" : '<button type="button" class="event-apply-btn" data-idx="' + i + '">この日に参加する</button>')
+        + (closed ? "" : (full ? '<button type="button" class="event-apply-btn full" disabled>満員です</button>' : '<button type="button" class="event-apply-btn" data-idx="' + i + '">この日に参加する</button>'))
         + '</div>';
     });
     list.innerHTML = html || '<p class="admin-note">現在、募集中の日程はありません。</p>';
@@ -122,16 +143,22 @@
     var opts = "";
     state.events.forEach(function (ev, i) {
       if (ev.status === "closed") return;
+      var r = remainingOf(ev);
+      if (r !== null && r <= 0) return;
       opts += '<option value="' + i + '">' + esc(eventLabel(ev)) + '</option>';
     });
     sel.innerHTML = opts || '<option value="">現在、募集中の日程はありません</option>';
   }
 
   function countApplications(ev) {
-    // 定員チェック用。anonに読み取り権限がない場合はnullを返し、無制限扱いにする
+    // 定員チェック用。集計関数（人数合計のみ・個人情報なし）で数える。失敗時はnullを返し、無制限扱いにする
     if (!CONFIGURED || ev.id == null) return Promise.resolve(null);
-    return rest("applications?select=id&event_id=eq." + encodeURIComponent(ev.id), { wantCount: true })
-      .then(function (r) { return r.count; })
+    return rest("rpc/event_application_counts", { method: "POST", body: {} })
+      .then(function (rows) {
+        var total = 0;
+        (rows || []).forEach(function (r) { if (r.event_id === ev.id) total = Number(r.total_people) || 0; });
+        return total;
+      })
       .catch(function () { return null; });
   }
 
@@ -160,7 +187,7 @@
     btn.disabled = true;
 
     countApplications(ev).then(function (count) {
-      if (ev.capacity != null && ev.capacity !== "" && count != null && count >= Number(ev.capacity)) {
+      if (ev.capacity != null && ev.capacity !== "" && count != null && count + (Number(el("applyHeadcount").value) || 1) > Number(ev.capacity)) {
         msg.textContent = "この日程は定員に達したため締め切りました。";
         msg.className = "form-msg error";
         btn.disabled = false;

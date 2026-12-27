@@ -112,6 +112,11 @@ img { max-width: 100%; display: block; }
 .event-card.closed { opacity: 0.62; border-top-color: #999; }
 .event-apply-btn { margin-top: 12px; width: 100%; background: var(--green-deep); color: #fff; border: none; border-radius: 0; padding: 12px; font-size: 16px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; }
 .event-apply-btn:hover { opacity: 0.88; }
+.event-apply-btn.full { background: #777; cursor: default; }
+.event-apply-btn.full:hover { opacity: 1; }
+.badge.full-badge { background: #b03a2e; }
+.event-remain { font-weight: 700; }
+.event-remain.low { color: #b03a2e; }
 .event-date { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; font-size: 19px; color: var(--green-deep); }
 .event-course { font-weight: 700; margin: 2px 0 8px; }
 .event-meta { font-size: 13px; color: #555; }
